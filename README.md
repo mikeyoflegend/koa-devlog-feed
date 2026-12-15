@@ -1,6 +1,6 @@
 # KoA devlog feed
 
-Fortnite Communities has no RSS feed, so this repo makes one for the Knights of Arturia announcements channel.
+Fortnite Communities has no RSS feed, so this repo makes one for the Knights of Arturia devlog channel.
 
 - Every hour, GitHub runs `build_feed.py`, reads the channel page and writes `docs/koa-devlog.xml`.
 - GitHub Pages serves that file, and Bot of Legend (MEE6) checks it and posts new devlogs to #koa-devlog on the Mikey of Legend Discord.
