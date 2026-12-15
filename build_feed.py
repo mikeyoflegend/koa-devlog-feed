@@ -1,6 +1,7 @@
 """Turns the Knights of Arturia announcements channel on Fortnite Communities
 into an RSS feed at docs/koa-devlog.xml, so Bot of Legend (MEE6) can post new
 devlogs to Discord. Runs every hour from .github/workflows/feed.yml."""
+import http.cookiejar
 import json
 import re
 import urllib.request
@@ -16,12 +17,16 @@ CHECKED = Path("docs/last-checked.txt")
 
 
 def fetch(url):
-    req = urllib.request.Request(url, headers={
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-                      "(KHTML, like Gecko) Chrome/131.0 Safari/537.36",
-        "Accept-Language": "en-US,en;q=0.9",
-    })
-    with urllib.request.urlopen(req, timeout=30) as r:
+    # Epic sets a cookie on the first visit and redirects, so keep cookies.
+    opener = urllib.request.build_opener(
+        urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    opener.addheaders = [
+        ("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                       "(KHTML, like Gecko) Chrome/131.0 Safari/537.36"),
+        ("Accept", "text/html,application/xhtml+xml"),
+        ("Accept-Language", "en-US,en;q=0.9"),
+    ]
+    with opener.open(url, timeout=30) as r:
         return r.read().decode("utf-8")
 
 
