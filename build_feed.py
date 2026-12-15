@@ -1,4 +1,4 @@
-"""Turns the Knights of Arturia announcements channel on Fortnite Communities
+"""Turns the Knights of Arturia devlog channel on Fortnite Communities
 into an RSS feed at docs/koa-devlog.xml, so Bot of Legend (MEE6) can post new
 devlogs to Discord. Runs every hour from .github/workflows/feed.yml."""
 import http.cookiejar
@@ -10,7 +10,7 @@ from email.utils import format_datetime
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-CHANNEL_URL = "https://communities.epicgames.com/channel/hFBo/announcements"
+CHANNEL_URL = "https://communities.epicgames.com/channel/hFBo/devlog"
 SITE = "https://communities.epicgames.com"
 OUT = Path("docs/koa-devlog.xml")
 CHECKED = Path("docs/last-checked.txt")
